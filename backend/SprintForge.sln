@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5EA20243-C024-4B6B-A0E5-E3E95E299030}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.Domain", "src\Domain\SprintForge.Domain.csproj", "{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.Application", "src\Application\SprintForge.Application.csproj", "{620AE89E-2A6E-442A-811E-224EB0F14C38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.Infrastructure", "src\Infrastructure\SprintForge.Infrastructure.csproj", "{4AEF9BA1-D6B1-4E20-AB9E-111202669D20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.API", "src\API\SprintForge.API.csproj", "{789221E9-7E05-4326-BA5D-1DFF5ECB208E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{95B793CA-3A31-4D91-A990-9261A48CD07D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.UnitTests", "tests\SprintForge.UnitTests\SprintForge.UnitTests.csproj", "{8878D917-361E-4433-A769-FBDE0C3FBEC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SprintForge.IntegrationTests", "tests\SprintForge.IntegrationTests\SprintForge.IntegrationTests.csproj", "{409A7B6B-49FF-4100-AB6D-5CAB56DFD641}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426}.Release|Any CPU.Build.0 = Release|Any CPU
+		{620AE89E-2A6E-442A-811E-224EB0F14C38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{620AE89E-2A6E-442A-811E-224EB0F14C38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{620AE89E-2A6E-442A-811E-224EB0F14C38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{620AE89E-2A6E-442A-811E-224EB0F14C38}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4AEF9BA1-D6B1-4E20-AB9E-111202669D20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4AEF9BA1-D6B1-4E20-AB9E-111202669D20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4AEF9BA1-D6B1-4E20-AB9E-111202669D20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4AEF9BA1-D6B1-4E20-AB9E-111202669D20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{789221E9-7E05-4326-BA5D-1DFF5ECB208E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{789221E9-7E05-4326-BA5D-1DFF5ECB208E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{789221E9-7E05-4326-BA5D-1DFF5ECB208E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{789221E9-7E05-4326-BA5D-1DFF5ECB208E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8878D917-361E-4433-A769-FBDE0C3FBEC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8878D917-361E-4433-A769-FBDE0C3FBEC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8878D917-361E-4433-A769-FBDE0C3FBEC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8878D917-361E-4433-A769-FBDE0C3FBEC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{409A7B6B-49FF-4100-AB6D-5CAB56DFD641}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{409A7B6B-49FF-4100-AB6D-5CAB56DFD641}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{409A7B6B-49FF-4100-AB6D-5CAB56DFD641}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{409A7B6B-49FF-4100-AB6D-5CAB56DFD641}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8D9CCAAB-8A58-4DBE-8C3E-DA939EEE1426} = {5EA20243-C024-4B6B-A0E5-E3E95E299030}
+		{620AE89E-2A6E-442A-811E-224EB0F14C38} = {5EA20243-C024-4B6B-A0E5-E3E95E299030}
+		{4AEF9BA1-D6B1-4E20-AB9E-111202669D20} = {5EA20243-C024-4B6B-A0E5-E3E95E299030}
+		{789221E9-7E05-4326-BA5D-1DFF5ECB208E} = {5EA20243-C024-4B6B-A0E5-E3E95E299030}
+		{8878D917-361E-4433-A769-FBDE0C3FBEC6} = {95B793CA-3A31-4D91-A990-9261A48CD07D}
+		{409A7B6B-49FF-4100-AB6D-5CAB56DFD641} = {95B793CA-3A31-4D91-A990-9261A48CD07D}
+	EndGlobalSection
+EndGlobal
