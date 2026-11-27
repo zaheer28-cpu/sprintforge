@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sprintforge-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sprintforge}
+      POSTGRES_USER: ${POSTGRES_USER:-sprintforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sprintforge_dev_password}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5435}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sprintforge} -d ${POSTGRES_DB:-sprintforge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: sprintforge-redis
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/API/Dockerfile
+    container_name: sprintforge-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-sprintforge};Username=${POSTGRES_USER:-sprintforge};Password=${POSTGRES_PASSWORD:-sprintforge_dev_password}
+      ConnectionStrings__Redis: redis:6379
+      Jwt__Issuer: ${Jwt__Issuer:-SprintForge}
+      Jwt__Audience: ${Jwt__Audience:-SprintForgeClients}
+      Jwt__Secret: ${Jwt__Secret:-dev-super-secret-jwt-signing-key-minimum-32-chars-long!}
+      GitHub__WebhookSecret: ${GitHub__WebhookSecret:-sprintforge-github-webhook-secret}
+      Database__AutoMigrate: "true"
+    ports:
+      - "5055:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sprintforge-frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
